@@ -1,0 +1,58 @@
+<odoo>
+    <record id="view_guarderia_form" model="ir.ui.view">
+        <field name="name">guarderia.servicio.form</field>
+        <field name="model">guarderia.servicio</field>
+        <field name="arch" type="xml">
+            <form string="Servicio de Guardería">
+                <sheet>
+                    <group>
+                        <group string="Detalles del Servicio">
+                            <field name="name" string="Nombre del Servicio/Monitor"/>
+                            <field name="rango_edad"/>
+                            <field name="descripcion"/>
+                        </group>
+                        <group string="Monitor (Datos Empleado)">
+                            <!-- Campos delegados de hr.employee -->
+                            <field name="work_email"/>
+                            <field name="mobile_phone"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group string="Horario y Lugar (Datos Evento)">
+                            <!-- Campos delegados de calendar.event -->
+                            <field name="start" string="Inicio"/>
+                            <field name="stop" string="Fin"/>
+                            <field name="location"/>
+                            <field name="allday"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_guarderia_tree" model="ir.ui.view">
+        <field name="name">guarderia.servicio.tree</field>
+        <field name="model">guarderia.servicio</field>
+        <field name="arch" type="xml">
+            <list string="Servicios de Guardería">
+                <field name="name" string="Monitor"/>
+                <field name="rango_edad"/>
+                <field name="start" string="Fecha Inicio"/>
+                <field name="location"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_guarderia_servicio" model="ir.actions.act_window">
+        <field name="name">Servicios de Guardería</field>
+        <field name="res_model">guarderia.servicio</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_guarderia_root" name="Guardería" sequence="10"/>
+    <menuitem id="menu_guarderia_servicio" 
+              name="Servicios" 
+              parent="menu_guarderia_root" 
+              action="action_guarderia_servicio" 
+              sequence="10"/>
+</odoo>
